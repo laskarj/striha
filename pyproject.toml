@@ -1,15 +1,32 @@
 [project]
 name = "striha"
-version = "0.1.0"
+version = "0.1.0a0"
 description = "Distributed semaphore + RPM limiter + cache-prime gate for LLM providers (OpenAI first), backed by Redis. No extra service to deploy — striha is a library that horizontally-scaled clients link against and coordinate through a shared Redis"
 readme = "README.md"
 authors = [
-    { email = "laskarzhevskyi.eduard@gmail.com" }
+    { name = "Eduard Laskarzhevskyi", email = "laskarzhevskyi.eduard@gmail.com" }
 ]
 requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
 dependencies = [
     "pydantic>=2.13.4",
 ]
+
+[project.urls]
+Homepage = "https://github.com/laskarj/striha"
+Repository = "https://github.com/laskarj/striha"
+Issues = "https://github.com/laskarj/striha/issues"
+Changelog = "https://github.com/laskarj/striha/releases"
 
 [dependency-groups]
 dev = [
@@ -27,14 +44,14 @@ dev = [
 ]
 
 [tool.complexipy]
-paths = ["striha", "tests"]
+paths = ["src", "tests"]
 max-complexity-allowed = 10
 color = true
 failed = true
 sort = "asc"
 
 [tool.ty.src]
-include = ["striha/**/*.py", "tests/**/*.py"]
+include = ["src/**/*.py", "tests/**/*.py"]
 exclude = [".tox/**", "build/**", "dist/**"]
 
 [tool.pytest.ini_options]
@@ -85,7 +102,7 @@ ignore-variadic-names = true
 "tests/**/*.py" = ["S101", "ARG"]
 
 [tool.ruff.lint.isort]
-known-local-folder = ["tests", "striha"]
+known-local-folder = ["tests", "src"]
 split-on-trailing-comma = false
 combine-as-imports = true
 case-sensitive = false

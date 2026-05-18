@@ -1,12 +1,12 @@
 lint:
-	ruff format
-	ruff check --fix
+	uv run ruff format
+	uv run ruff check --fix
 
 lint-no-format:
-	ruff check
+	uv run ruff check
 
 test:
-	pytest
+	uv run pytest
 
 test-coverage:
-	pytest --cov=striha --cov-report=term-missing --cov-report=html --cov-fail-under=90
+	uv run pytest --cov=striha --cov-report=term-missing --cov-report=html --cov-fail-under=90

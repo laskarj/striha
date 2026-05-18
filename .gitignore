@@ -13,3 +13,4 @@ wheels/
 
 # Design notes — tracked separately
 docs/
+.coverage
