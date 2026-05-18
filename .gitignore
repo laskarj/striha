@@ -5,6 +5,12 @@ build/
 dist/
 wheels/
 *.egg-info
+.idea/
+.complexipy_cache/
 
 # Virtual environments
 .venv
+
+# Design notes — tracked separately
+docs/
+.coverage
